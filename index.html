@@ -1,22 +1,642 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Interactive Quiz</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Intermediate Level Idioms and Phrasal Verbs</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; max-width: 980px; margin: 2rem auto; line-height: 1.5; color:#111; padding:0 1rem; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .question { border: 1px solid #e6edf3; padding: 1rem; border-radius: 8px; margin: 1rem 0; background:#fbfdff; }
+    .q-head { display:flex; gap:1rem; align-items:flex-start; margin-bottom:0.5rem; }
+    .q-num { font-weight:700; color:#0b79d0; min-width:28px; }
+    .choices { display:flex; flex-direction:column; gap:0.45rem; }
+    .choice { display:flex; align-items:center; gap:0.6rem; padding:0.5rem; border-radius:6px; cursor:pointer; border:1px solid transparent; }
+    .choice:hover { background:#f1f7fb; }
+    input[type="radio"] { accent-color:#0b79d0; }
+    .feedback { margin-top:0.6rem; padding:0.6rem; border-radius:6px; display:none; }
+    .correct { background:#ecfdf5; border:1px solid #bbf7d0; color:#064e3b; }
+    .incorrect { background:#fff1f2; border:1px solid #fecaca; color:#7f1d1d; }
+    button.reset { margin-top:1rem; background:#0b79d0; color:#fff; border:none; padding:0.6rem 0.9rem; border-radius:6px; cursor:pointer; }
+    footer { margin-top:1.25rem; color:#666; font-size:0.9rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .choice { transition: background .12s, transform .06s; }
+      .choice:active { transform: scale(.998); }
+    }
+  </style>
 </head>
 <body>
-  <h1>HTML Basics Quiz</h1>
-  <form id="quiz-form">
-    <div>
-      <p>1. What does HTML stand for?</p>
-      <input type="radio" name="q1" value="a"> Home Tool Markup Language<br>
-      <input type="radio" name="q1" value="b"> HyperText Markup Language<br>
-      <input type="radio" name="q1" value="c"> Hyperlink Text Management Language<br>
-    </div>
-    <button type="button" onclick="submitQuiz()">Submit</button>
-  </form>
-  <div id="result"></div>
+  <h1>Intermediate Level Idioms and Phrasal Verbs</h1>
 
-  <script src="script.js"></script>
+  <form id="quiz" autocomplete="off" onsubmit="return false;">
+    <!-- 1 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">1.</div>
+        <div>What does "bump into" mean in: "I bumped into an old friend at the station"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 2 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">2.</div>
+        <div>What does "call on" mean in: "The teacher called on James to answer the question"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 3 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">3.</div>
+        <div>What does "cheer up" mean in: "Cheer up — tomorrow will be better"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">4.</div>
+        <div>What does "check out" mean in: "Check out the new cafe on High Street"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">5.</div>
+        <div>What does "cut out" mean in: "You should cut out sugary drinks"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">6.</div>
+        <div>What does "drop out" mean in: "He dropped out of university after a year"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 7 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">7.</div>
+        <div>What does "eat out" mean in: "We eat out once a week"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 8 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">8.</div>
+        <div>What does "face up to" mean in: "You need to face up to the consequences"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 9 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">9.</div>
+        <div>What does "get across" mean in: "She found it hard to get her point across"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 10 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">10.</div>
+        <div>What does "get by" mean in: "I can get by on a small salary"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 11 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">11.</div>
+        <div>What does "hold up" mean in: "Sorry I'm late — I was held up in traffic"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 12 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">12.</div>
+        <div>What does "look forward to" mean in: "I'm looking forward to the weekend"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 13 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">13.</div>
+        <div>What does "make up for" mean in: "He bought flowers to make up for being late"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 14 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">14.</div>
+        <div>What does "pick up" mean in: "I'll pick you up at seven"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 15 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">15.</div>
+        <div>What does "put up with" mean in: "I can't put up with that noise any longer"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 16 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">16.</div>
+        <div>What does "run out of" mean in: "We've run out of milk"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 17 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">17.</div>
+        <div>What does "see off" mean in: "We went to the station to see them off"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 18 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">18.</div>
+        <div>What does "sort out" mean in: "I'll sort out the tickets for the concert"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 19 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">19.</div>
+        <div>What does "take up" mean in: "She took up tennis when she was ten"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <!-- 20 -->
+    <div class="question">
+      <div class="q-head">
+        <div class="q-num">20.</div>
+        <div>What does "turn up" mean in: "He turned up late for the interview"?</div>
+      </div>
+      <div class="choices"></div>
+      <div class="feedback" aria-live="polite"></div>
+    </div>
+
+    <button type="button" class="reset" id="resetBtn">Randomise answers again</button>
+  </form>
+
+  <footer>
+    <strong>Notes</strong>: The order of the 20 questions is fixed; the four answer choices for each question are shuffled each time the page loads or you press "Randomise answers again".
+  </footer>
+
+  <script>
+    (function () {
+      const questionsData = [
+        // 1 bump into
+        {
+          correct: "bump into",
+          choices: [
+            { text: "meet someone unexpectedly", key: "BUMP INTO" },
+            { text: "push someone roughly", key: "PUSH" },
+            { text: "arrange a meeting deliberately", key: "ARRANGE" },
+            { text: "fall into a hole", key: "FALL" }
+          ],
+          incorrectExplanations: {
+            "PUSH": "Incorrect. 'Bump into' in this context means to meet by chance, not to push.",
+            "ARRANGE": "Incorrect. It implies an accidental meeting rather than an arranged one.",
+            "FALL": "Incorrect. It does not mean to fall physically."
+          }
+        },
+
+        // 2 call on
+        {
+          correct: "call on",
+          choices: [
+            { text: "ask someone to speak or answer", key: "CALL ON" },
+            { text: "visit casually", key: "VISIT" },
+            { text: "telephone someone", key: "PHONE" },
+            { text: "dismiss someone", key: "DISMISS" }
+          ],
+          incorrectExplanations: {
+            "VISIT": "Incorrect. While 'call on' can mean visit in other contexts, in the sentence it means to ask to speak.",
+            "PHONE": "Incorrect. The teacher's action is to request an answer, not to telephone.",
+            "DISMISS": "Incorrect. It doesn't mean to send someone away."
+          }
+        },
+
+        // 3 cheer up
+        {
+          correct: "cheer up",
+          choices: [
+            { text: "become happier or make someone happier", key: "CHEER UP" },
+            { text: "shout loudly in celebration", key: "SHOUT" },
+            { text: "remove decorations", key: "REMOVE DECOR" },
+            { text: "rest quietly", key: "REST" }
+          ],
+          incorrectExplanations: {
+            "SHOUT": "Incorrect. The phrase means to lift spirits, not necessarily to shout.",
+            "REMOVE DECOR": "Incorrect. It is unrelated.",
+            "REST": "Incorrect. It implies improving mood rather than resting."
+          }
+        },
+
+        // 4 check out
+        {
+          correct: "check out",
+          choices: [
+            { text: "look at or investigate something", key: "CHECK OUT" },
+            { text: "pay and leave a hotel", key: "LEAVE HOTEL" },
+            { text: "borrow something temporarily", key: "BORROW" },
+            { text: "ignore something completely", key: "IGNORE" }
+          ],
+          incorrectExplanations: {
+            "LEAVE HOTEL": "Incorrect. While 'check out' can mean leaving a hotel, in this sentence it means examine or visit.",
+            "BORROW": "Incorrect. It does not mean to borrow items.",
+            "IGNORE": "Incorrect. The phrase here invites examination, not ignoring."
+          }
+        },
+
+        // 5 cut out
+        {
+          correct: "cut out",
+          choices: [
+            { text: "stop doing something (often a habit)", key: "CUT OUT" },
+            { text: "remove with scissors literally", key: "CUT WITH SCISSORS" },
+            { text: "start a new activity", key: "BEGIN" },
+            { text: "increase gradually", key: "INCREASE" }
+          ],
+          incorrectExplanations: {
+            "CUT WITH SCISSORS": "Incorrect. Though literal cutting exists, the idiom here means to give up a habit.",
+            "BEGIN": "Incorrect. It means to cease something, not to start.",
+            "INCREASE": "Incorrect. It implies reduction or stopping, not increase."
+          }
+        },
+
+        // 6 drop out
+        {
+          correct: "drop out",
+          choices: [
+            { text: "leave a course or activity before finishing", key: "DROP OUT" },
+            { text: "fall unexpectedly from a height", key: "FALL" },
+            { text: "refuse to help", key: "REFUSE" },
+            { text: "join a group suddenly", key: "JOIN" }
+          ],
+          incorrectExplanations: {
+            "FALL": "Incorrect. It refers to leaving a course or programme, not physical falling.",
+            "REFUSE": "Incorrect. While one might refuse something, 'drop out' means to withdraw.",
+            "JOIN": "Incorrect. It means to leave, not to join."
+          }
+        },
+
+        // 7 eat out
+        {
+          correct: "eat out",
+          choices: [
+            { text: "have a meal at a restaurant", key: "EAT OUT" },
+            { text: "eat quickly standing up", key: "EAT QUICKLY" },
+            { text: "eat food outdoors", key: "EAT OUTDOORS" },
+            { text: "throw food away", key: "THROW AWAY" }
+          ],
+          incorrectExplanations: {
+            "EAT QUICKLY": "Incorrect. 'Eat out' commonly means dine at a restaurant, not necessarily quickly.",
+            "EAT OUTDOORS": "Incorrect. It doesn't require eating outside; it refers to restaurants.",
+            "THROW AWAY": "Incorrect. This is unrelated."
+          }
+        },
+
+        // 8 face up to
+        {
+          correct: "face up to",
+          choices: [
+            { text: "accept and deal with something difficult", key: "FACE UP TO" },
+            { text: "turn one's face towards something", key: "TURN FACE" },
+            { text: "avoid problems by ignoring them", key: "IGNORE" },
+            { text: "look at someone angrily", key: "GLARE" }
+          ],
+          incorrectExplanations: {
+            "TURN FACE": "Incorrect. The idiom means to confront issues, not physical turning.",
+            "IGNORE": "Incorrect. It is the opposite: confronting rather than avoiding.",
+            "GLARE": "Incorrect. It is about accepting responsibility, not glaring."
+          }
+        },
+
+        // 9 get across
+        {
+          correct: "get across",
+          choices: [
+            { text: "communicate effectively so it's understood", key: "GET ACROSS" },
+            { text: "move something to the other side", key: "CARRY ACROSS" },
+            { text: "escape from a place quickly", key: "ESCAPE" },
+            { text: "create a distraction", key: "DISTRACT" }
+          ],
+          incorrectExplanations: {
+            "CARRY ACROSS": "Incorrect. The phrase is about successful communication, not physical movement.",
+            "ESCAPE": "Incorrect. It does not mean to flee.",
+            "DISTRACT": "Incorrect. It focuses on clarity of message, not distraction."
+          }
+        },
+
+        // 10 get by
+        {
+          correct: "get by",
+          choices: [
+            { text: "manage to survive or cope with limited resources", key: "GET BY" },
+            { text: "pass an examination easily", key: "PASS" },
+            { text: "meet someone briefly", key: "MEET" },
+            { text: "avoid paying a bill", key: "AVOID PAY" }
+          ],
+          incorrectExplanations: {
+            "PASS": "Incorrect. 'Get by' refers to coping, not exam performance specifically.",
+            "MEET": "Incorrect. It is about managing, not meeting someone.",
+            "AVOID PAY": "Incorrect. It does not imply evasion of payment."
+          }
+        },
+
+        // 11 hold up
+        {
+          correct: "hold up",
+          choices: [
+            { text: "delay or cause to be late", key: "HOLD UP" },
+            { text: "lift something above head", key: "LIFT" },
+            { text: "support financially", key: "SUPPORT" },
+            { text: "stand up quickly", key: "STAND UP" }
+          ],
+          incorrectExplanations: {
+            "LIFT": "Incorrect. While literal lifting is possible, the example uses 'held up' to mean delayed.",
+            "SUPPORT": "Incorrect. It does not mean to provide financial support here.",
+            "STAND UP": "Incorrect. It implies delay rather than standing."
+          }
+        },
+
+        // 12 look forward to
+        {
+          correct: "look forward to",
+          choices: [
+            { text: "anticipate with pleasure", key: "LOOK FORWARD TO" },
+            { text: "search carefully for something", key: "SEARCH" },
+            { text: "look for someone in a crowd", key: "FIND" },
+            { text: "reject an invitation politely", key: "DECLINE" }
+          ],
+          incorrectExplanations: {
+            "SEARCH": "Incorrect. The phrase expresses positive anticipation, not searching.",
+            "FIND": "Incorrect. It does not mean to physically locate someone.",
+            "DECLINE": "Incorrect. It is the opposite: expecting with pleasure, not refusing."
+          }
+        },
+
+        // 13 make up for
+        {
+          correct: "make up for",
+          choices: [
+            { text: "compensate for something negative", key: "MAKE UP FOR" },
+            { text: "invent a story", key: "INVENT" },
+            { text: "become friends again", key: "RECONCILE" },
+            { text: "combine two things", key: "COMBINE" }
+          ],
+          incorrectExplanations: {
+            "INVENT": "Incorrect. Though 'make up' can mean invent, 'make up for' is to compensate.",
+            "RECONCILE": "Incorrect. It is about compensating, not necessarily reconciling.",
+            "COMBINE": "Incorrect. It does not mean to join together."
+          }
+        },
+
+        // 14 pick up
+        {
+          correct: "pick up",
+          choices: [
+            { text: "collect someone or something (by vehicle)", key: "PICK UP" },
+            { text: "improve rapidly", key: "IMPROVE" },
+            { text: "remove items from a table", key: "CLEAR" },
+            { text: "start a fight", key: "FIGHT" }
+          ],
+          incorrectExplanations: {
+            "IMPROVE": "Incorrect. While 'pick up' can mean improve, in this sentence it refers to collecting someone.",
+            "CLEAR": "Incorrect. It does not specifically mean clearing a table here.",
+            "FIGHT": "Incorrect. It is unrelated to starting a fight."
+          }
+        },
+
+        // 15 put up with
+        {
+          correct: "put up with",
+          choices: [
+            { text: "tolerate something unpleasant", key: "PUT UP WITH" },
+            { text: "provide accommodation", key: "ACCOMMODATE" },
+            { text: "build something quickly", key: "BUILD" },
+            { text: "promote someone", key: "PROMOTE" }
+          ],
+          incorrectExplanations: {
+            "ACCOMMODATE": "Incorrect. The phrase means to endure, not to house someone.",
+            "BUILD": "Incorrect. It does not mean to construct physically.",
+            "PROMOTE": "Incorrect. It is unrelated to tolerance."
+          }
+        },
+
+        // 16 run out of
+        {
+          correct: "run out of",
+          choices: [
+            { text: "have none left of something", key: "RUN OUT OF" },
+            { text: "escape from a place hurriedly", key: "ESCAPE" },
+            { text: "suddenly begin to run", key: "START RUNNING" },
+            { text: "use something carefully", key: "USE CAREFULLY" }
+          ],
+          incorrectExplanations: {
+            "ESCAPE": "Incorrect. The idiom means to have exhausted a supply, not to flee.",
+            "START RUNNING": "Incorrect. It does not refer to starting to run physically.",
+            "USE CAREFULLY": "Incorrect. It implies exhaustion of resources, not careful use."
+          }
+        },
+
+        // 17 see off
+        {
+          correct: "see off",
+          choices: [
+            { text: "accompany someone to the point of departure", key: "SEE OFF" },
+            { text: "defeat decisively", key: "DEFEAT" },
+            { text: "look at someone angrily", key: "GLARE" },
+            { text: "ignore completely", key: "IGNORE" }
+          ],
+          incorrectExplanations: {
+            "DEFEAT": "Incorrect. 'See off' commonly means accompany to say goodbye, not defeat.",
+            "GLARE": "Incorrect. It is about farewelling, not glaring.",
+            "IGNORE": "Incorrect. It does not mean to pay no attention."
+          }
+        },
+
+        // 18 sort out
+        {
+          correct: "sort out",
+          choices: [
+            { text: "organise or resolve a problem", key: "SORT OUT" },
+            { text: "take something apart", key: "DISMANTLE" },
+            { text: "sort items by colour", key: "SORT BY COLOUR" },
+            { text: "refuse to engage", key: "REFUSE" }
+          ],
+          incorrectExplanations: {
+            "DISMANTLE": "Incorrect. The phrase means to resolve or put in order, not to dismantle.",
+            "SORT BY COLOUR": "Incorrect. It suggests general organisation, not necessarily by colour.",
+            "REFUSE": "Incorrect. It implies solving, not declining to act."
+          }
+        },
+
+        // 19 take up
+        {
+          correct: "take up",
+          choices: [
+            { text: "begin or start a hobby or activity", key: "TAKE UP" },
+            { text: "accept a job offer immediately", key: "ACCEPT JOB" },
+            { text: "remove clothing quickly", key: "REMOVE CLOTHES" },
+            { text: "lift something higher", key: "LIFT" }
+          ],
+          incorrectExplanations: {
+            "ACCEPT JOB": "Incorrect. While 'take up' can mean accept, in this sentence it refers to starting an activity.",
+            "REMOVE CLOTHES": "Incorrect. It is unrelated to clothing removal.",
+            "LIFT": "Incorrect. It does not mean to raise an object physically in this context."
+          }
+        },
+
+        // 20 turn up
+        {
+          correct: "turn up",
+          choices: [
+            { text: "arrive or appear", key: "TURN UP" },
+            { text: "increase the volume", key: "INCREASE VOLUME" },
+            { text: "turn something inside out", key: "INSIDE OUT" },
+            { text: "search thoroughly", key: "SEARCH" }
+          ],
+          incorrectExplanations: {
+            "INCREASE VOLUME": "Incorrect. Although 'turn up' can mean increase volume elsewhere, here it means to arrive.",
+            "INSIDE OUT": "Incorrect. It is not about inversion.",
+            "SEARCH": "Incorrect. It does not mean to look for something thoroughly in this sentence."
+          }
+        }
+      ];
+
+      function uid(len = 8) {
+        return Math.random().toString(36).slice(2, 2 + len);
+      }
+
+      function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [array[i], array[j]] = [array[j], array[i]];
+        }
+      }
+
+      function build() {
+        const qEls = Array.from(document.querySelectorAll('.question'));
+        qEls.forEach((qEl, idx) => {
+          const data = questionsData[idx];
+          const container = qEl.querySelector('.choices');
+          const feedback = qEl.querySelector('.feedback');
+          container.innerHTML = '';
+
+          const choices = data.choices.map(c => ({ ...c }));
+          shuffle(choices);
+
+          const group = 'q_' + idx + '_' + uid(6);
+
+          choices.forEach((choice, i) => {
+            const id = group + '_opt' + i;
+            const label = document.createElement('label');
+            label.className = 'choice';
+            label.setAttribute('for', id);
+
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = group;
+            input.id = id;
+            input.value = choice.key;
+
+            const span = document.createElement('span');
+            span.textContent = choice.text;
+
+            label.appendChild(input);
+            label.appendChild(span);
+            container.appendChild(label);
+
+            input.addEventListener('change', function () {
+              const selected = this.value;
+              const correctKey = data.correct.replace(/\s+/g, ' ').trim().toUpperCase();
+              if (selected.toUpperCase() === correctKey) {
+                feedback.className = 'feedback correct';
+                feedback.style.display = 'block';
+                feedback.textContent = 'Correct.';
+              } else {
+                feedback.className = 'feedback incorrect';
+                feedback.style.display = 'block';
+                const expl = (data.incorrectExplanations && data.incorrectExplanations[selected]) ? data.incorrectExplanations[selected] : 'Incorrect.';
+                feedback.textContent = expl + ' The correct meaning is: "' + data.correct.toLowerCase() + '".';
+              }
+              const inputs = container.querySelectorAll('input[type="radio"]');
+              inputs.forEach(r => r.disabled = true);
+            });
+          });
+
+          feedback.style.display = 'none';
+          feedback.className = 'feedback';
+          feedback.textContent = '';
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        build();
+        document.getElementById('resetBtn').addEventListener('click', function () {
+          document.querySelectorAll('input[type="radio"]').forEach(i => { i.checked = false; i.disabled = false; });
+          document.querySelectorAll('.feedback').forEach(f => { f.style.display = 'none'; f.className = 'feedback'; f.textContent = ''; });
+          build();
+          document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
